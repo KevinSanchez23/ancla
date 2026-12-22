@@ -32,6 +32,7 @@ import app.ancla.R
 import app.ancla.data.InstalledApp
 import app.ancla.data.loadBlockableApps
 import app.ancla.repository
+import app.ancla.ui.StatusBarIcons
 import kotlinx.coroutines.launch
 
 @Composable
@@ -55,6 +56,7 @@ fun AppPicker(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    StatusBarIcons(dark = false)
     val apps by produceState<List<InstalledApp>?>(null) { value = context.loadBlockableApps() }
 
     Surface(Modifier.fillMaxSize()) {

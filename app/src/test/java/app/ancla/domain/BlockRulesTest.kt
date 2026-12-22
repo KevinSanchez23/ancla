@@ -22,6 +22,8 @@ class BlockRulesTest {
     private fun at(day: Int, hour: Int, minute: Int = 0): Long =
         LocalDateTime.of(2026, 12, day, hour, minute).atZone(zone).toInstant().toEpochMilli()
 
+    private fun Schedule.activeUntil(now: Long, zone: ZoneId) = activeWindow(now, zone)?.endsAt
+
     private fun blocks(rules: Rules, packageName: String, now: Long) =
         rules.activeBlocks(now, zone).any { it.blocks(packageName) }
 
@@ -56,6 +58,7 @@ class BlockRulesTest {
         val night = morning.copy(startMinute = 23 * 60, endMinute = 6 * 60, days = DayOfWeek.SUNDAY.bit)
         assertEquals(at(21, 6), night.activeUntil(at(20, 23, 30), zone))
         assertEquals(at(21, 6), night.activeUntil(at(21, 2), zone))
+        assertEquals(at(20, 23), night.activeWindow(at(21, 2), zone)?.startsAt)
         assertNull(night.activeUntil(at(21, 23, 30), zone))
         assertNull(night.activeUntil(at(20, 2), zone))
     }
@@ -73,6 +76,22 @@ class BlockRulesTest {
         assertFalse(blocks(rules, "reloj", at(21, 6)))
         assertTrue(blocks(rules, "social", at(21, 6)))
         assertFalse(blocks(rules, "social", at(21, 9)))
+    }
+
+    @Test
+    fun `cada duracion tiene su profundidad`() {
+        assertEquals(0f, minutesToDepth(5))
+        assertEquals(1f, minutesToDepth(180))
+        for (minutes in 5..180 step 5) assertEquals(minutes, depthToMinutes(minutesToDepth(minutes)))
+    }
+
+    @Test
+    fun `los soles cubren el dia completo`() {
+        assertEquals(5 * 60, skyToStart(5f / 24))
+        assertEquals(0, skyToStart(0f))
+        assertEquals(23 * 60 + 55, skyToStart(1f))
+        assertEquals(5, skyToEnd(0f))
+        assertEquals(0, skyToEnd(1f))
     }
 
     @Test
