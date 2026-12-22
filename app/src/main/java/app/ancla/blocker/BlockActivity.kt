@@ -5,17 +5,20 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -32,6 +36,9 @@ import app.ancla.R
 import app.ancla.domain.formatRemaining
 import app.ancla.repository
 import app.ancla.ui.AnclaTheme
+import app.ancla.ui.Sea
+import app.ancla.ui.SeabedScene
+import app.ancla.ui.StatusBarIcons
 import app.ancla.ui.rememberNow
 
 class BlockActivity : ComponentActivity() {
@@ -39,7 +46,7 @@ class BlockActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         blockedPackage = intent.getStringExtra(EXTRA_PACKAGE).orEmpty()
         setContent {
             AnclaTheme {
@@ -97,23 +104,40 @@ private fun BlockActivity.BlockScreen(
         if (unblocked) onUnblocked()
     }
 
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.primaryContainer) {
+    StatusBarIcons(dark = false)
+    Box(Modifier.fillMaxSize()) {
+        SeabedScene(Modifier.fillMaxSize())
         Column(
-            Modifier.safeDrawingPadding().padding(32.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+            Modifier.fillMaxSize().safeDrawingPadding().padding(start = 32.dp, end = 32.dp, bottom = 130.dp),
+            verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.block_title), style = MaterialTheme.typography.headlineLarge)
             Text(
-                block?.name?.let { stringResource(R.string.block_message_schedule, appName, it) }
-                    ?: stringResource(R.string.block_message, appName),
-                style = MaterialTheme.typography.bodyLarge,
+                stringResource(R.string.block_title),
+                color = Sea.Sand,
+                style = MaterialTheme.typography.headlineLarge,
                 textAlign = TextAlign.Center,
             )
             if (block != null) {
-                Text(formatRemaining(block.endsAt - now), style = MaterialTheme.typography.displayLarge)
+                Text(
+                    stringResource(R.string.block_message, appName),
+                    Modifier.padding(top = 32.dp),
+                    color = Sea.Foam,
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    formatRemaining(block.endsAt - now),
+                    color = Color.White,
+                    style = MaterialTheme.typography.displayLarge,
+                )
+                block.name?.let { Text(it, color = Sea.Foam, textAlign = TextAlign.Center) }
             }
-            Button(onClick = onGoHome) { Text(stringResource(R.string.block_go_home)) }
+            Button(
+                onClick = onGoHome,
+                modifier = Modifier.padding(top = 32.dp).heightIn(min = 52.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Sea.Water, contentColor = Color.White),
+            ) { Text(stringResource(R.string.block_go_home), style = MaterialTheme.typography.titleMedium) }
         }
     }
 }

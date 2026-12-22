@@ -4,20 +4,28 @@
     <string name="service_description">Ancla usa este permiso solo para saber qué app abres y mostrar la pantalla de bloqueo durante una sesión. No lee el contenido de la pantalla ni lo que escribes, y no tiene acceso a internet.</string>
     <string name="back">Volver</string>
 
-    <string name="setup_title">Activa el bloqueo</string>
-    <string name="setup_steps">1. Toca el botón y busca Ancla en «Apps instaladas».\n2. Activa el permiso y acepta el aviso.\n\nSi aparece como ajuste restringido: abre la información de la app Ancla, toca el menú ⋮ y elige «Permitir ajustes restringidos».</string>
+    <string name="setup_title">Antes de zarpar</string>
+    <string name="setup_subtitle">Ancla necesita un permiso</string>
+    <string name="setup_find">Busca Ancla</string>
+    <string name="setup_find_detail">Está en «Apps instaladas»</string>
+    <string name="setup_enable">Activa el interruptor</string>
+    <string name="setup_enable_detail">Y acepta el aviso</string>
+    <string name="setup_privacy">Solo ve qué app abres. No lee tu pantalla ni lo que escribes, y no usa internet.</string>
+    <string name="setup_help">¿No te deja activarlo?</string>
+    <string name="setup_restricted">Android a veces restringe este permiso en las apps que no vienen de una tienda.\n\n1. Abre la información de la app.\n2. Toca el menú ⋮ de arriba.\n3. Elige «Permitir ajustes restringidos».\n4. Regresa aquí y vuelve a intentarlo.</string>
+    <string name="setup_close">Cerrar</string>
     <string name="setup_open_settings">Abrir Accesibilidad</string>
-    <string name="setup_open_app_info">Abrir información de la app</string>
+    <string name="setup_open_app_info">Abrir información</string>
 
-    <string name="home_ready">Listo para concentrarte</string>
     <plurals name="home_blocked_count">
         <item quantity="one">%d app elegida</item>
         <item quantity="other">%d apps elegidas</item>
     </plurals>
     <string name="home_choose_apps">Elegir apps</string>
     <string name="home_minutes">%d minutos</string>
+    <string name="home_minutes_short">%d min</string>
     <string name="home_duration">Duración de la sesión</string>
-    <string name="home_start">Iniciar sesión</string>
+    <string name="home_start">Soltar el ancla</string>
     <string name="home_no_apps">Elige al menos una app para empezar.</string>
     <string name="home_active">Sesión en curso</string>
     <string name="home_end_early">Terminar antes</string>
@@ -31,21 +39,37 @@
     <string name="schedules_title">Horarios</string>
     <string name="schedules_empty">Un horario bloquea apps automáticamente a la hora y los días que elijas.</string>
     <string name="schedules_new">Nuevo horario</string>
-    <string name="schedule_default_name">Mañana tranquila</string>
+    <string name="schedules_new_short">+ Nuevo</string>
+    <string name="schedule_default_name">Mi horario</string>
+    <string name="schedule_morning">Mañana tranquila</string>
+    <string name="schedule_work">Trabajo</string>
+    <string name="schedule_no_social">Sin redes</string>
     <string name="schedule_name">Nombre</string>
-    <string name="schedule_start">Empieza: %s</string>
-    <string name="schedule_end">Termina: %s</string>
-    <string name="schedule_all_except">Bloquear todo excepto…</string>
-    <string name="schedule_only">Bloquear solo…</string>
+    <string name="schedule_start">Empieza</string>
+    <string name="schedule_end">Termina</string>
+    <string name="schedule_all_except">Todo menos</string>
+    <string name="schedule_only">Solo</string>
     <string name="schedule_allowed_apps">Apps permitidas (%d)</string>
     <string name="schedule_blocked_apps">Apps bloqueadas (%d)</string>
     <string name="schedule_allowed_title">Apps permitidas</string>
     <string name="schedule_save">Guardar</string>
     <string name="schedule_delete">Eliminar horario</string>
+    <string name="schedule_every_day">Todos los días</string>
+    <string name="schedule_weekdays">Lunes a viernes</string>
+    <string name="schedule_choose_apps">Elige qué apps bloquear</string>
+    <string name="schedule_hours">%d h</string>
+    <string name="schedule_hours_minutes">%1$d h %2$d min</string>
+    <plurals name="schedule_summary_except">
+        <item quantity="one">Todo menos %d app</item>
+        <item quantity="other">Todo menos %d apps</item>
+    </plurals>
+    <plurals name="schedule_summary_only">
+        <item quantity="one">Solo %d app</item>
+        <item quantity="other">Solo %d apps</item>
+    </plurals>
     <string name="schedule_enabled">Activar %s</string>
 
-    <string name="block_message_schedule">%1$s está bloqueada durante «%2$s».</string>
-    <string name="block_title">Mantén el ancla</string>
-    <string name="block_message">%1$s está bloqueada durante tu sesión.</string>
+    <string name="block_title">Aquí abajo\nhay calma</string>
+    <string name="block_message">%1$s vuelve en</string>
     <string name="block_go_home">Volver al inicio</string>
 </resources>

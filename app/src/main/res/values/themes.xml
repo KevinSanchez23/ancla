@@ -3,6 +3,8 @@
     <style name="Theme.Ancla" parent="android:Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/sea_deep</item>
     </style>
-    <color name="ic_launcher_background">#0B3C5D</color>
+    <color name="ic_launcher_background">#154E74</color>
+    <color name="sea_deep">#0D3657</color>
 </resources>
