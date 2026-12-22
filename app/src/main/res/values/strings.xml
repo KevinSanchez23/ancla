@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ancla</string>
+    <string name="service_description">Ancla usa este permiso solo para saber qué app abres y mostrar la pantalla de bloqueo durante una sesión. No lee el contenido de la pantalla ni lo que escribes, y no tiene acceso a internet.</string>
+    <string name="back">Volver</string>
+
+    <string name="setup_title">Activa el bloqueo</string>
+    <string name="setup_steps">1. Toca el botón y busca Ancla en «Apps instaladas».\n2. Activa el permiso y acepta el aviso.\n\nSi aparece como ajuste restringido: abre la información de la app Ancla, toca el menú ⋮ y elige «Permitir ajustes restringidos».</string>
+    <string name="setup_open_settings">Abrir Accesibilidad</string>
+    <string name="setup_open_app_info">Abrir información de la app</string>
+
+    <string name="home_ready">Listo para concentrarte</string>
+    <plurals name="home_blocked_count">
+        <item quantity="one">%d app elegida</item>
+        <item quantity="other">%d apps elegidas</item>
+    </plurals>
+    <string name="home_choose_apps">Elegir apps</string>
+    <string name="home_minutes">%d minutos</string>
+    <string name="home_duration">Duración de la sesión</string>
+    <string name="home_start">Iniciar sesión</string>
+    <string name="home_no_apps">Elige al menos una app para empezar.</string>
+    <string name="home_active">Sesión en curso</string>
+    <string name="home_end_early">Terminar antes</string>
+    <string name="home_confirm_end">Terminar ahora</string>
+    <string name="home_keep_going">Seguir concentrado</string>
+
+    <string name="apps_title">Apps a bloquear</string>
+
+    <string name="apps_always_available">Teléfono, Ajustes y la pantalla de inicio siempre están disponibles.</string>
+
+    <string name="schedules_title">Horarios</string>
+    <string name="schedules_empty">Un horario bloquea apps automáticamente a la hora y los días que elijas.</string>
+    <string name="schedules_new">Nuevo horario</string>
+    <string name="schedule_default_name">Mañana tranquila</string>
+    <string name="schedule_name">Nombre</string>
+    <string name="schedule_start">Empieza: %s</string>
+    <string name="schedule_end">Termina: %s</string>
+    <string name="schedule_all_except">Bloquear todo excepto…</string>
+    <string name="schedule_only">Bloquear solo…</string>
+    <string name="schedule_allowed_apps">Apps permitidas (%d)</string>
+    <string name="schedule_blocked_apps">Apps bloqueadas (%d)</string>
+    <string name="schedule_allowed_title">Apps permitidas</string>
+    <string name="schedule_save">Guardar</string>
+    <string name="schedule_delete">Eliminar horario</string>
+    <string name="schedule_enabled">Activar %s</string>
+
+    <string name="block_message_schedule">%1$s está bloqueada durante «%2$s».</string>
+    <string name="block_title">Mantén el ancla</string>
+    <string name="block_message">%1$s está bloqueada durante tu sesión.</string>
+    <string name="block_go_home">Volver al inicio</string>
+</resources>
